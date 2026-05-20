@@ -96,6 +96,8 @@ At a high level you will:
 
 ### Step 0: Setup environment
 
+**Tested on:** Linux x86_64, CUDA 12.8, Python 3.11.
+
 Clone the repo:
 
 ```bash
@@ -108,7 +110,14 @@ If you need xVerify (for `math / mmlu / qa` scoring), clone it into `external/xv
 git clone https://github.com/IAAR-Shanghai/xVerify.git external/xverify
 ```
 
-Install dependencies (recommended in a fresh venv/conda env):
+Create a fresh conda env (Python **3.11** is required — `vllm==0.11.2` + `pydantic_core==2.41.1` wheels target cp311):
+
+```bash
+conda create -n routerxbench python=3.11 -y
+conda activate routerxbench
+```
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -118,6 +127,21 @@ If you run xVerify locally (via `vllm serve ...`), it may require extra deps (fr
 
 ```bash
 pip install -r external/xverify/requirements.txt
+```
+
+#### Notes for users in China / behind GFW
+
+Some `git+https://...` deps (e.g. `llm_blender`) pull submodules from `huggingface.co`, which is blocked. Configure git to redirect HF traffic through a mirror **before** installing:
+
+```bash
+git config --global url."https://hf-mirror.com/".insteadOf "https://huggingface.co/"
+export HF_ENDPOINT=https://hf-mirror.com   # also useful at runtime for HF Hub
+```
+
+For faster pip downloads:
+
+```bash
+pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
 ### Step 1: Configure
