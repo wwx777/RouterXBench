@@ -28,3 +28,12 @@ __MACOSX/
 .spec-workflow/
 .vscode/
 .claude/
+
+# Experiment framework
+artifacts/
+checkpoints/
+experiments/runs/
+
+# Misc ephemeral
+logs_dl/
+experiments/*.log
