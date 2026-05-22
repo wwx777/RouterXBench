@@ -37,3 +37,10 @@ experiments/runs/
 # Misc ephemeral
 logs_dl/
 experiments/*.log
+
+# tau-bench clone (external; install via pip install -e external/tau-bench)
+external/
+
+# Tau-bench / agent runner logs
+logs_tau/
+logs/

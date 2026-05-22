@@ -261,6 +261,7 @@ class MultiModalLossCalculator:
                 model_path_or_url=self.inference_config.xverify_model_url,
                 inference_mode=self.inference_config.xverify_inference_mode,
                 api_key=self.inference_config.xverify_api_key,
+                max_tokens=32,
             )
             evaluator = Evaluator(model=xverify_model)
             acc_str = evaluator.single_evaluate(
@@ -268,7 +269,8 @@ class MultiModalLossCalculator:
                 llm_output=generated,
                 correct_answer=gold
             )
-            acc = 1 if str(acc_str).strip().lower() == "correct" else 0
+            _s = str(acc_str).strip().lower()
+            acc = 0 if "incorrect" in _s else (1 if "correct" in _s else 0)
             return acc
 
         return False

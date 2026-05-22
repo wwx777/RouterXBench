@@ -425,7 +425,7 @@ def _process_model_single_gpu(model_path: str, data_list: List[dict], dataset_pa
 
     tokenizer = AutoTokenizer.from_pretrained(model_path)
     model = AutoModelForCausalLM.from_pretrained(
-        model_path, torch_dtype=torch.float32, device_map="auto", trust_remote_code=True)
+        model_path, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True)
 
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
@@ -445,8 +445,9 @@ def _process_model_single_gpu(model_path: str, data_list: List[dict], dataset_pa
     task_name = Path(dataset_path).stem
     output_path = output_dir / f"{model_name}_{task_name}.pt"
     if task_name.startswith("mmlu_pro_"):
-        output_dir = os.path.join(output_dir,"mmlu_pro")
-        output_path = output_dir / f"{model_name}_{task_name}.pt"
+        mmlu_pro_dir = Path(output_dir) / "mmlu_pro"
+        mmlu_pro_dir.mkdir(parents=True, exist_ok=True)
+        output_path = mmlu_pro_dir / f"{model_name}_{task_name}.pt"
     torch.save(all_results, output_path)
     print(f"Saved {len(all_results)} samples to {output_path}")
 
@@ -465,7 +466,7 @@ def _worker_process_data(gpu_id: int, model_path: str, data_chunk: List[dict],
     tokenizer.padding_side = "left"
 
     model = AutoModelForCausalLM.from_pretrained(
-        model_path, torch_dtype=torch.float32, device_map={"": f"cuda:{gpu_id}"}, trust_remote_code=True)
+        model_path, torch_dtype=torch.bfloat16, device_map={"": f"cuda:{gpu_id}"}, trust_remote_code=True)
     model.eval()
 
     results = []
